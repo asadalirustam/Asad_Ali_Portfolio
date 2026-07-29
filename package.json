@@ -1,0 +1,14 @@
+{
+  "name": "asad-ali-portfolio",
+  "version": "1.0.0",
+  "description": "Asad Ali Rustam Portfolio — Single-port MERN Stack Application",
+  "private": true,
+  "scripts": {
+    "start": "cd server && npm start",
+    "dev": "cd server && npm start",
+    "seed": "cd server && npm run seed",
+    "build": "cd client && npm run build"
+  },
+  "author": "Asad Ali Rustam",
+  "license": "MIT"
+}
