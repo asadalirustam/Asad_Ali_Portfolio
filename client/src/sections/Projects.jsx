@@ -8,6 +8,7 @@ import { projectsData } from '../data/fallbackData';
 
 function ProjectCard({ project, index, onViewDetails }) {
   const isEven = index % 2 === 0;
+  const [imgFailed, setImgFailed] = useState(false);
 
   return (
     <ScrollReveal
@@ -20,33 +21,34 @@ function ProjectCard({ project, index, onViewDetails }) {
         transition={{ duration: 0.3 }}
       >
         {/* Thumbnail */}
-        <div className="relative h-52 sm:h-60 overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-            style={{
-              backgroundImage: `url(${project.thumbnail})`,
-              backgroundSize: 'cover',
-            }}
-          />
-          {/* Fallback gradient when no image */}
-          <div
-            className="absolute inset-0 flex items-center justify-center"
-            style={{
-              background: `linear-gradient(135deg, ${
-                index === 0 ? '#1a2a3a' :
-                index === 1 ? '#1a2a1a' :
-                index === 2 ? '#2a2a1a' :
-                '#1a1a2a'
-              }, var(--bg-secondary))`,
-            }}
-          >
-            <span className="font-display text-4xl font-bold opacity-20" style={{ color: 'var(--text-primary)' }}>
-              {project.title}
-            </span>
-          </div>
+        <div className="relative h-52 sm:h-60 overflow-hidden bg-charcoal-deep">
+          {!imgFailed && project.thumbnail ? (
+            <img
+              src={project.thumbnail}
+              alt={project.title}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              onError={() => setImgFailed(true)}
+            />
+          ) : (
+            <div
+              className="absolute inset-0 flex items-center justify-center"
+              style={{
+                background: `linear-gradient(135deg, ${
+                  index === 0 ? '#1a2a3a' :
+                  index === 1 ? '#1a2a1a' :
+                  index === 2 ? '#2a2a1a' :
+                  '#1a1a2a'
+                }, var(--bg-secondary))`,
+              }}
+            >
+              <span className="font-display text-4xl font-bold opacity-20" style={{ color: 'var(--text-primary)' }}>
+                {project.title}
+              </span>
+            </div>
+          )}
           
           {/* Overlay on hover */}
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal-navy via-charcoal-navy/50 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal-navy via-charcoal-navy/40 to-transparent opacity-50 group-hover:opacity-75 transition-opacity duration-300 pointer-events-none" />
 
           {/* Category badge */}
           <div className="absolute top-4 left-4">
