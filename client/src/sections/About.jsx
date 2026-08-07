@@ -5,9 +5,9 @@ import Counter from '../components/ui/Counter';
 import { personalInfo } from '../data/fallbackData';
 
 const stats = [
-  { icon: Briefcase, value: 4, suffix: '+', label: 'Projects Built' },
+  { icon: Briefcase, value: 10, suffix: '+', label: 'Projects Built' },
   { icon: User, value: 1, suffix: '', label: 'MERN Stack', prefix: '' },
-  { icon: Award, value: 1, suffix: '', label: 'Certification' },
+  { icon: Award, value: 2, suffix: '', label: 'Certifications' },
 ];
 
 export default function About() {
